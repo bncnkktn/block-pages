@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Inter", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+    color: #171717;
+    background-color: #fbfbfa;
+    accent-color: #171717;
+  }
+}
