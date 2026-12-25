@@ -610,11 +610,11 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({
         </div>
       </div>
 
-      {/* 409 Conflict Banner */}
+      {/* 409 Conflict Floating Card (always visible regardless of scroll position) */}
       {conflict && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 space-y-2.5"
+          className="fixed bottom-5 right-5 z-50 w-[92vw] max-w-md p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 shadow-xl space-y-2.5"
         >
           <div className="flex items-center gap-2 font-semibold text-sm">
             <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
