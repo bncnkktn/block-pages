@@ -100,7 +100,12 @@ export const handlers = [
     if (username.length < 4 || username.length > 20) {
       errors.username = 'Username ต้องมีความยาวระหว่าง 4 - 20 ตัวอักษร';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const isValidEmail =
+      /^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/.test(email) &&
+      !email.includes('..') &&
+      !email.startsWith('.') &&
+      !email.includes('.@');
+    if (!isValidEmail) {
       errors.email = 'รูปแบบ Email ไม่ถูกต้อง';
     }
     if (password.length < 8) {

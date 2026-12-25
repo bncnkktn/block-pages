@@ -48,7 +48,12 @@ export const RegisterPage: React.FC = () => {
     if (trimmedUser.length < 4 || trimmedUser.length > 20) {
       next.username = 'Username ต้องมีความยาวระหว่าง 4 - 20 ตัวอักษร';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    const isValidEmail =
+      /^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/.test(trimmedEmail) &&
+      !trimmedEmail.includes('..') &&
+      !trimmedEmail.startsWith('.') &&
+      !trimmedEmail.includes('.@');
+    if (!isValidEmail) {
       next.email = 'กรุณากรอก Email ในรูปแบบที่ถูกต้อง';
     }
     if (password.length < 8) {
