@@ -2,6 +2,9 @@
 
 ระบบจัดการเนื้อหาแบบ Block พัฒนาด้วย React, TypeScript, Vite, Tailwind CSS, dnd-kit และ MSW (Mock Service Worker)
 
+- **Live Demo:** https://block-pages-fawn.vercel.app
+- **Public Page ตัวอย่าง:** https://block-pages-fawn.vercel.app/p/getting-started-devflow
+
 ## บัญชีสำหรับทดสอบ (Test Accounts)
 
 รหัสผ่านทุกบัญชีคือ `Password123!` (มีปุ่มคลิกกรอกอัตโนมัติในหน้า Login)
