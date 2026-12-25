@@ -26,6 +26,7 @@ interface BlockItemProps {
   isLastInParent: boolean;
   activeDragId: string | null;
   overId: string | null;
+  failedBlockIds?: Record<string, unknown>;
   onContentChange: (blockId: string, patch: Partial<BlockContent>) => void;
   onConvertType: (blockId: string, type: BlockType, content: BlockContent) => void;
   onAddAfter: (parentId: string | null, afterId: string | null, option: BlockTypeOption) => void;
@@ -53,6 +54,7 @@ const BlockItemInner: React.FC<BlockItemProps> = ({
   isLastInParent,
   activeDragId,
   overId,
+  failedBlockIds,
   onContentChange,
   onConvertType,
   onAddAfter,
@@ -67,6 +69,7 @@ const BlockItemInner: React.FC<BlockItemProps> = ({
   });
 
   const isDropTarget = Boolean(activeDragId && activeDragId !== block.id && overId === block.id);
+  const isSaveFailed = Boolean(failedBlockIds && failedBlockIds[block.id]);
 
   const { setNodeRef: setToggleDropRef, isOver: isOverToggle } = useDroppable({
     id: `toggle-drop:${block.id}`,
@@ -432,6 +435,7 @@ const BlockItemInner: React.FC<BlockItemProps> = ({
                       isLastInParent={idx === block.children!.length - 1}
                       activeDragId={activeDragId}
                       overId={overId}
+                      failedBlockIds={failedBlockIds}
                       onContentChange={onContentChange}
                       onConvertType={onConvertType}
                       onAddAfter={onAddAfter}
@@ -501,7 +505,9 @@ const BlockItemInner: React.FC<BlockItemProps> = ({
       className={`group relative rounded-xl border px-2 py-1.5 transition ${
         isDragging
           ? 'border-dashed border-neutral-400 bg-neutral-100/70'
-          : 'border-transparent hover:border-slate-200 hover:bg-slate-50/40'
+          : isSaveFailed
+            ? 'border-transparent border-l-2 border-l-red-400 bg-red-50/40 rounded-l-sm'
+            : 'border-transparent hover:border-slate-200 hover:bg-slate-50/40'
       }`}
     >
       <div className="flex items-start gap-1.5">

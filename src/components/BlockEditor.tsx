@@ -709,6 +709,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({
                   isLastInParent={idx === blocks.length - 1}
                   activeDragId={activeDragId}
                   overId={overId}
+                  failedBlockIds={failedSaves}
                   onContentChange={handleContentChange}
                   onConvertType={handleConvertType}
                   onAddAfter={handleAddAfter}
